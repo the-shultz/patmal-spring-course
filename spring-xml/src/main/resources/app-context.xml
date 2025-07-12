@@ -7,8 +7,7 @@
         http://www.springframework.org/schema/util/spring-util.xsd">
 
     <bean id="calculator"
-          class="mta.aj.spring.xml.tax.calculator.TaxCalculatorImpl">
-        <constructor-arg ref="taxRates"/>
+          class="mta.aj.spring.xml.tax.calculator.TaxCalculatorImpl" autowire="constructor">
     </bean>
 
     <bean id="lowerTaxRate" class="mta.aj.spring.xml.tax.calculator.TaxLimit">
@@ -81,4 +80,11 @@
     <bean id="incomeRequestCounter"
           class="mta.aj.spring.xml.tax.model.Counter"
           scope="prototype"/>
+
+    <bean id="a" class="mta.aj.spring.xml.autowire.A" autowire="constructor"/>
+
+    <bean id="b" class="mta.aj.spring.xml.autowire.B" autowire="byType"/>
+
+    <bean id="c" class="mta.aj.spring.xml.autowire.C"/>
+
 </beans>
