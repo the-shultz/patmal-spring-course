@@ -1,6 +1,11 @@
 package mta.aj.spring.xml.tax.model;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class Person {
+
+    private static Logger logger = LogManager.getLogger(Person.class);
 
     private int id;
     private int age;
@@ -16,6 +21,18 @@ public class Person {
         this.id = id;
         this.income = income;
     }
+
+    public void initializationValidation() {
+        logger.info("Performing initialization validation on person {}", id);
+        if (age < 18) {
+            logger.warn("Note ! person #{} is under the age of 18 (he is {} years old). No taxes for him...", id, age);
+        }
+
+        if (income < 0) {
+            logger.error("Error ! person #{} has negative income !! {}", id, income);
+        }
+    }
+
 
     public void setId(int id) {
         this.id = id;
@@ -64,5 +81,9 @@ public class Person {
 
     public int getCounterForIncomeRequests() {
         return counter.getCount();
+    }
+
+    public void destruction() {
+        System.out.println("Destroying person " + id);
     }
 }
