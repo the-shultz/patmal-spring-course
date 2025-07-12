@@ -95,4 +95,7 @@
 
     <bean id="c" class="mta.aj.spring.xml.autowire.C"/>
 
+    <bean class="mta.aj.spring.xml.tax.processor.PersonMapBeansPostProcessor"/>
+
+    <bean class="mta.aj.spring.xml.tax.processor.CountBeansBeanFactoryPostProcessor"/>
 </beans>
