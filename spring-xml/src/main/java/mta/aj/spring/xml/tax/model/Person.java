@@ -11,6 +11,11 @@ public class Person {
     public Person() {
     }
 
+    public Person(int id, int income) {
+        this.id = id;
+        this.income = income;
+    }
+
     public void setId(int id) {
         this.id = id;
     }

@@ -17,6 +17,12 @@ public class TaxCalculatorImpl implements TaxCalculator {
         taxLimits.add(new TaxLimit(20000, 30));
     }
 
+    public TaxCalculatorImpl(TaxLimit lower, TaxLimit upper) {
+        taxLimits = new TreeSet<>();
+        taxLimits.add(lower);
+        taxLimits.add(upper);
+    }
+
     public int calc(final Person person) {
         int personIncome = person.getIncome();
 
