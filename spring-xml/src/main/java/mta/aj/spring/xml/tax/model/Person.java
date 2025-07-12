@@ -7,6 +7,7 @@ public class Person {
     private int income;
     private Gender gender;
     private Status status;
+    private Counter counter;
 
     public Person() {
     }
@@ -36,6 +37,10 @@ public class Person {
         this.status = status;
     }
 
+    public void setCounter(Counter counter) {
+        this.counter = counter;
+    }
+
     public int getId() {
         return id;
     }
@@ -45,6 +50,7 @@ public class Person {
     }
 
     public int getIncome() {
+        counter.increaseCounter();
         return income;
     }
 
@@ -54,5 +60,9 @@ public class Person {
 
     public Status getStatus() {
         return status;
+    }
+
+    public int getCounterForIncomeRequests() {
+        return counter.getCount();
     }
 }

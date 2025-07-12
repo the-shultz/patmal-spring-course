@@ -36,6 +36,7 @@
         <property name="age" value="34"/>
         <property name="gender" value="MALE"/>
         <property name="status" value="SINGLE_PARENT"/>
+        <property name="counter" ref="incomeRequestCounter"/>
     </bean>
 
     <bean id="tikva" class="mta.aj.spring.xml.tax.model.Person">
@@ -44,6 +45,7 @@
         <property name="age" value="25"/>
         <property name="gender" value="FEMALE"/>
         <property name="status" value="SINGLE"/>
+        <property name="counter" ref="incomeRequestCounter"/>
     </bean>
 
     <bean id="simcha" class="mta.aj.spring.xml.tax.model.Person">
@@ -52,6 +54,7 @@
         <property name="age" value="30"/>
         <property name="gender" value="OTHER"/>
         <property name="status" value="MARRIED"/>
+        <property name="counter" ref="incomeRequestCounter"/>
     </bean>
 
     <util:map id="personList">
@@ -74,4 +77,8 @@
             <ref bean="simcha"/>
         </entry>
     </util:map>
+
+    <bean id="incomeRequestCounter"
+          class="mta.aj.spring.xml.tax.model.Counter"
+          scope="prototype"/>
 </beans>
