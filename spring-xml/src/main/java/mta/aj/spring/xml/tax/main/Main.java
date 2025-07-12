@@ -8,6 +8,8 @@ import mta.aj.spring.xml.tax.calculator.TaxCalculator;
 import mta.aj.spring.xml.tax.calculator.TaxCalculatorImpl;
 import mta.aj.spring.xml.tax.model.Person;
 
+import java.util.Map;
+
 public class Main {
 
     private static Logger logger = LogManager.getLogger(Main.class);
@@ -18,17 +20,11 @@ public class Main {
 
         TaxCalculator calculator = ctx.getBean(TaxCalculator.class);
 
-        Person menash = ctx.getBean("menash", Person.class);
-        Person tikva = ctx.getBean("tikva", Person.class);
-        Person simcha = ctx.getBean("simcha", Person.class);
+        Map<String, Person> personList = ctx.getBean("personList", Map.class);
 
-        int taxRate = calculator.calc(menash);
-        logger.info("Menash has income of " + menash.getIncome() + " and needs to pay tax: " + taxRate);
-
-        taxRate = calculator.calc(tikva);
-        logger.info("Tikva has income of " + tikva.getIncome() + " and needs to pay tax: " + taxRate);
-
-        taxRate = calculator.calc(simcha);
-        logger.info("Simcha has income of " + simcha.getIncome() + " and needs to pay tax: " + taxRate);
+        personList.forEach( (name, person) -> {
+            int taxRate = calculator.calc(person);
+            logger.info("{} has income of {} and needs to pay tax: {}", name, person.getIncome(), taxRate);
+        });
     }
 }

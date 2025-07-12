@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
-        http://www.springframework.org/schema/beans/spring-beans.xsd">
+        http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/util
+        http://www.springframework.org/schema/util/spring-util.xsd">
 
     <bean id="calculator"
           class="mta.aj.spring.xml.tax.calculator.TaxCalculatorImpl">
-        <constructor-arg index="0" ref="lowerTaxRate"/>
-        <constructor-arg index="1" ref="upperTaxRate"/>
+        <constructor-arg ref="taxRates"/>
     </bean>
 
     <bean id="lowerTaxRate" class="mta.aj.spring.xml.tax.calculator.TaxLimit">
@@ -19,6 +20,15 @@
         <constructor-arg name="lowerBoundIncome" value="20000"/>
         <constructor-arg name="taxPercent" value="30"/>
     </bean>
+
+    <util:list id="taxRates" list-class="java.util.LinkedList">
+        <ref bean="lowerTaxRate"/>
+        <bean class="mta.aj.spring.xml.tax.calculator.TaxLimit">
+            <constructor-arg index="0" value="15000"/>
+            <constructor-arg index="1" value="25"/>
+        </bean>
+        <ref bean="upperTaxRate"/>
+    </util:list>
 
     <bean id="menash" class="mta.aj.spring.xml.tax.model.Person">
         <constructor-arg name="id" value="1"/>
@@ -43,4 +53,25 @@
         <property name="gender" value="OTHER"/>
         <property name="status" value="MARRIED"/>
     </bean>
+
+    <util:map id="personList">
+        <entry>
+            <key>
+                <value>menash</value>
+            </key>
+            <ref bean="menash"/>
+        </entry>
+        <entry>
+            <key>
+                <value>tikva</value>
+            </key>
+            <ref bean="tikva"/>
+        </entry>
+        <entry>
+            <key>
+                <value>simcha</value>
+            </key>
+            <ref bean="simcha"/>
+        </entry>
+    </util:map>
 </beans>

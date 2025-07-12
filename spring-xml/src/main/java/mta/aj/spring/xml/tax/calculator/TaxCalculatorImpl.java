@@ -9,18 +9,22 @@ import java.util.*;
 public class TaxCalculatorImpl implements TaxCalculator {
 
     private static Logger logger = LogManager.getLogger(TaxCalculatorImpl.class);
-    private Set<TaxLimit> taxLimits;
+    private List<TaxLimit> taxLimits;
 
     public TaxCalculatorImpl() {
-        taxLimits = new TreeSet<>();
+        taxLimits = new ArrayList<>();
         taxLimits.add(new TaxLimit(10000, 20));
         taxLimits.add(new TaxLimit(20000, 30));
     }
 
     public TaxCalculatorImpl(TaxLimit lower, TaxLimit upper) {
-        taxLimits = new TreeSet<>();
+        taxLimits = new ArrayList<>();
         taxLimits.add(lower);
         taxLimits.add(upper);
+    }
+
+    public TaxCalculatorImpl(List<TaxLimit> taxLimits) {
+        this.taxLimits = taxLimits;
     }
 
     public int calc(final Person person) {
