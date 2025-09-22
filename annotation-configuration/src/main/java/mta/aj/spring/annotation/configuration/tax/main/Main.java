@@ -1,7 +1,5 @@
 package mta.aj.spring.annotation.configuration.tax.main;
 
-
-import mta.aj.spring.annotation.configuration.tax.calculator.TaxLimit;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -24,13 +22,10 @@ public class Main {
 
         logger.info("====   Starting main work   ====");
 
-        TaxLimit higherTaxRate = ctx.getBean("higherTaxRate", TaxLimit.class);
-        logger.info("Higher tax rate is set to: {} with percent: {}", higherTaxRate.getLowerBoundIncome(), higherTaxRate.getTaxPercent());
+        TaxCalculator calculator = ctx.getBean("taxes-calc-light", TaxCalculator.class);
+        // or get the expert version...
+        //TaxCalculator calculator = ctx.getBean("taxes-calc-expert", TaxCalculator.class);
 
-        // is this a bean ???
-        //TaxLimit lowerTaxRate = ctx.getBean("lowerTaxRate", TaxLimit.class);
-
-        TaxCalculator calculator = ctx.getBean("taxes-calc", TaxCalculator.class);
         Map<String, Person> personMap = ctx.getBean("personMap", Map.class);
 
         personMap.forEach( (name, person) -> {
