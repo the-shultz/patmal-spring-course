@@ -1,5 +1,10 @@
 package mta.aj.spring.annotation.component.taxes.model;
 
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+@Component
+@Scope(value="prototype")
 public class Counter {
 
     private int count;

@@ -11,8 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Configuration
-@ComponentScan("mta.aj.spring.annotation.component.taxes.model.person")
-
+@ComponentScan("mta.aj.spring.annotation.component.taxes.model")
 public class PersonsConfiguration {
 
     @Autowired

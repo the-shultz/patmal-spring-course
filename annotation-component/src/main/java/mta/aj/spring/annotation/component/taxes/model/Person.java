@@ -1,7 +1,9 @@
 package mta.aj.spring.annotation.component.taxes.model;
 
+import jakarta.annotation.PostConstruct;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 
 public class Person {
 
@@ -12,6 +14,8 @@ public class Person {
     private int income;
     private Gender gender;
     private Status status;
+
+    @Autowired
     private Counter counter;
 
     public Person(int id, int income) {
@@ -19,6 +23,7 @@ public class Person {
         this.income = income;
     }
 
+    @PostConstruct
     public void initializationValidation() {
         logger.info("Performing initialization validation on person {}", id);
         if (age < 18) {
@@ -28,8 +33,12 @@ public class Person {
         if (income < 0) {
             logger.error("Error ! person #{} has negative income !! {}", id, income);
         }
+
+        if (counter == null) {
+            logger.error("Error ! counter was not autowired into person #{} !!", id);
+        }
     }
-    
+
     public void destruction() {
         logger.info("Destroying person {}", id);
     }

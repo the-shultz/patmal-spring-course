@@ -29,6 +29,8 @@ public class Main {
             logger.info("{} has income of {} and needs to pay tax: {}", name, person.getIncome(), taxRate);
         });
 
+        personMap.get("menash").getIncome(); // increase counter for income requests only for menash
+
         logger.info("==========================");
         personMap.forEach( (name, person) -> {
             int count = person.getCounterForIncomeRequests();
