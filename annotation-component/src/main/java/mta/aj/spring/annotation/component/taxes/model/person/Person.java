@@ -5,6 +5,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.context.event.EventListener;
+import mta.aj.spring.annotation.component.taxes.event.PersonInquiryEvent;
 import mta.aj.spring.annotation.component.taxes.model.Counter;
 import mta.aj.spring.annotation.component.taxes.model.Gender;
 import mta.aj.spring.annotation.component.taxes.model.Status;
@@ -42,6 +44,15 @@ public class Person {
 
         if (income < 0) {
             logger.error("Error ! person #{} has negative income !! {}", id, income);
+        }
+    }
+
+    @EventListener
+    public void beingInquired(PersonInquiryEvent event) {
+        if (event.getPersonId() == id) {
+            logger.info("Damn these IRS. they got onto me ! [{} - {}]", id, name);
+        } else {
+            logger.info("phewww... it's not me [{} - {}] they are after !", id, name);
         }
     }
 

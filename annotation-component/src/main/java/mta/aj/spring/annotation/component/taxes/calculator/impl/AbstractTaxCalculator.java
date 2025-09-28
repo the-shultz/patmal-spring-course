@@ -5,7 +5,10 @@ import jakarta.annotation.PreDestroy;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.BeanNameAware;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
 import mta.aj.spring.annotation.component.taxes.calculator.TaxCalculator;
+import mta.aj.spring.annotation.component.taxes.event.PersonInquiryEvent;
 import mta.aj.spring.annotation.component.taxes.limit.TaxLimit;
 import mta.aj.spring.annotation.component.taxes.limit.repository.TaxLimitRepository;
 import mta.aj.spring.annotation.component.taxes.model.Gender;
@@ -19,6 +22,9 @@ public abstract class AbstractTaxCalculator implements TaxCalculator, BeanNameAw
     private String beanName;
     private TaxLimitRepository taxLimitRepository;
     private int electionDiscount;
+
+    @Autowired
+    private ApplicationContext applicationContext;
 
     public AbstractTaxCalculator(TaxLimitRepository taxLimitRepository) {
         this.taxLimitRepository = taxLimitRepository;
@@ -49,6 +55,9 @@ public abstract class AbstractTaxCalculator implements TaxCalculator, BeanNameAw
             logger.warn("Not calculating taxes for minors...");
             return 0;
         }
+
+        // publish event that a person is being investigated
+        applicationContext.publishEvent(new PersonInquiryEvent(this, person.getId()));
 
         int personIncome = person.getIncome();
         logger.info("bean [{}]: Calculating tax information for person id [{}]. Income: {}", beanName, person.getId(), personIncome);
