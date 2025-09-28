@@ -11,7 +11,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.stereotype.Component;
 import mta.aj.spring.annotation.component.taxes.model.Gender;
-import mta.aj.spring.annotation.component.taxes.model.Person;
+import mta.aj.spring.annotation.component.taxes.model.person.Person;
 
 import java.util.List;
 

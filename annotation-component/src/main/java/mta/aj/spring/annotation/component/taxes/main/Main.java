@@ -5,9 +5,8 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import mta.aj.spring.annotation.component.taxes.calculator.TaxCalculator;
 import mta.aj.spring.annotation.component.taxes.conf.TaxConfiguration;
-import mta.aj.spring.annotation.component.taxes.model.Person;
-
-import java.util.Map;
+import mta.aj.spring.annotation.component.taxes.model.person.Person;
+import mta.aj.spring.annotation.component.taxes.model.person.PersonRepository;
 
 public class Main {
 
@@ -22,19 +21,22 @@ public class Main {
 
         logger.info("====   Starting main work   ====");
         TaxCalculator calculator = ctx.getBean("taxes-calc-light", TaxCalculator.class);
-        Map<String, Person> personMap = ctx.getBean("personMap", Map.class);
+        PersonRepository personRepository = ctx.getBean("personRepository", PersonRepository.class);
 
-        personMap.forEach( (name, person) -> {
+        personRepository.stream().forEach( person -> {
             int taxRate = calculator.calc(person);
-            logger.info("{} has income of {} and needs to pay tax: {}", name, person.getIncome(), taxRate);
+            logger.info("{} has income of {} and needs to pay tax: {}", person.getName(), person.getIncome(), taxRate);
         });
 
-        personMap.get("menash").getIncome(); // increase counter for income requests only for menash
+        // increase counter for income requests only for menash
+        personRepository
+                .findByName("menash")
+                .ifPresent(Person::getIncome);
 
         logger.info("==========================");
-        personMap.forEach( (name, person) -> {
+        personRepository.stream().forEach( person -> {
             int count = person.getCounterForIncomeRequests();
-            logger.info("{}'s income has been requested {} times so far...", name, count);
+            logger.info("{}'s income has been requested {} times so far...", person.getName(), count);
         });
 
         logger.info("====   main is over...   ====");

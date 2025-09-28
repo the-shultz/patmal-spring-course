@@ -1,15 +1,20 @@
-package mta.aj.spring.annotation.component.taxes.model;
+package mta.aj.spring.annotation.component.taxes.model.person;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import mta.aj.spring.annotation.component.taxes.model.Counter;
+import mta.aj.spring.annotation.component.taxes.model.Gender;
+import mta.aj.spring.annotation.component.taxes.model.Status;
 
 public class Person {
 
     private static Logger logger = LogManager.getLogger(Person.class);
 
     private int id;
+    private String name;
     private int age;
     private int income;
     private Gender gender;
@@ -18,10 +23,12 @@ public class Person {
     @Autowired
     private Counter counter;
 
-    public Person(int id, int income) {
+    public Person(int id, String name, int income) {
         this.id = id;
+        this.name = name;
         this.income = income;
     }
+
 
     @PostConstruct
     public void initializationValidation() {
@@ -39,6 +46,7 @@ public class Person {
         }
     }
 
+    @PreDestroy
     public void destruction() {
         logger.info("Destroying person {}", id);
     }
@@ -67,6 +75,9 @@ public class Person {
         return age;
     }
 
+    public String getName() {
+        return name;
+    }
     public int getIncome() {
         counter.increaseCounter();
         return income;
