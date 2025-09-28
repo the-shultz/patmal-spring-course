@@ -5,6 +5,7 @@ import jakarta.annotation.PreDestroy;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+
 import mta.aj.spring.annotation.component.taxes.model.Counter;
 import mta.aj.spring.annotation.component.taxes.model.Gender;
 import mta.aj.spring.annotation.component.taxes.model.Status;
@@ -29,20 +30,21 @@ public class Person {
         this.income = income;
     }
 
-
     @PostConstruct
     public void initializationValidation() {
         logger.info("Performing initialization validation on person {}", id);
+
+        if (counter == null) {
+            logger.error("Error ! counter wasn't injected properly. Creating it alone....");
+            counter = new Counter();
+        }
+
         if (age < 18) {
             logger.warn("Note ! person #{} is under the age of 18 (he is {} years old). No taxes for him...", id, age);
         }
 
         if (income < 0) {
             logger.error("Error ! person #{} has negative income !! {}", id, income);
-        }
-
-        if (counter == null) {
-            logger.error("Error ! counter was not autowired into person #{} !!", id);
         }
     }
 
@@ -71,13 +73,14 @@ public class Person {
         return id;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public int getAge() {
         return age;
     }
 
-    public String getName() {
-        return name;
-    }
     public int getIncome() {
         counter.increaseCounter();
         return income;

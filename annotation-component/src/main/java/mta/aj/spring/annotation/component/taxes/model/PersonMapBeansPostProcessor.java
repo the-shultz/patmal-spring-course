@@ -5,11 +5,13 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.lang.Nullable;
+import org.springframework.stereotype.Component;
 import mta.aj.spring.annotation.component.taxes.model.person.Person;
 
 import java.util.HashSet;
 import java.util.Set;
 
+@Component
 public class PersonMapBeansPostProcessor implements BeanPostProcessor {
 
     private static Logger logger = LogManager.getLogger(PersonMapBeansPostProcessor.class);

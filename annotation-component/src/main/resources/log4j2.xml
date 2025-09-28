@@ -12,6 +12,7 @@
     <Loggers>
 
         <logger name="org.springframework" level="WARN"/>
+        <logger name="mta.aj.spring.annotation.component.taxes.calculator.impl" level="DEBUG"/>
 
         <Root level="INFO">
             <AppenderRef ref="Console"/>

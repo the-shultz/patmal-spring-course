@@ -1,4 +1,4 @@
-package mta.aj.spring.annotation.component.taxes.calculator;
+package mta.aj.spring.annotation.component.taxes.limit;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
