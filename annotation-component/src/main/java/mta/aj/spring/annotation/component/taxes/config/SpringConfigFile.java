@@ -13,6 +13,7 @@ import mta.aj.spring.annotation.component.taxes.CountBeansBeanFactoryPostProcess
         "classpath:tax-calculator.properties"})
 public class SpringConfigFile {
 
+    @Bean
     public static PropertySourcesPlaceholderConfigurer configurer() {
         return new PropertySourcesPlaceholderConfigurer();
     }

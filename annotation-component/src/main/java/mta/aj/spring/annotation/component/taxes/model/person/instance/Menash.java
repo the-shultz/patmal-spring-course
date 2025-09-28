@@ -1,38 +1,25 @@
 package mta.aj.spring.annotation.component.taxes.model.person.instance;
 
 import jakarta.annotation.PostConstruct;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import mta.aj.spring.annotation.component.taxes.model.Gender;
-import mta.aj.spring.annotation.component.taxes.model.Status;
 import mta.aj.spring.annotation.component.taxes.model.person.Person;
 
 @Component
 public class Menash extends Person {
 
-    @Value("${menash.age}")
-    private int age;
+    private MenashInformation menashInfo;
 
-    @Value("${menash.gender}")
-    private Gender gender;
-
-    @Value("${menash.status}")
-    private Status status;
-
-    @Value("${menash.income}")
-    private int income;
-
-    public Menash() {
+    public Menash(MenashInformation menashInfo) {
         super(1, "menash");
+        this.menashInfo = menashInfo;
     }
 
     @PostConstruct
     public void init() {
-        this.setIncome(income);
-        this.setAge(age);
-        this.setGender(gender);
-        this.setStatus(status);
+        this.setIncome(menashInfo.getIncome());
+        this.setAge(menashInfo.getAge());
+        this.setGender(menashInfo.getGender());
+        this.setStatus(menashInfo.getStatus());
         super.init();
     }
-
 }
