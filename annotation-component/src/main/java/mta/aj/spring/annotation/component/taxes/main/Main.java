@@ -14,14 +14,8 @@ public class Main {
 
     public static void main(String[] args) {
 
-        AnnotationConfigApplicationContext ctx =
-                new AnnotationConfigApplicationContext(
-                        "mta.aj.spring.annotation.component.taxes.model",
-                                      "mta.aj.spring.annotation.component.taxes.limit",
-                                      "mta.aj.spring.annotation.component.taxes.calculator");
-        // we could do this instead of all three...
-        //"mta.aj.spring.annotation.component.taxes");
-        
+        AnnotationConfigApplicationContext ctx = new AnnotationConfigApplicationContext("mta.aj.spring.annotation.component.taxes");
+
         ctx.registerShutdownHook();
 
         logger.info("====   Starting main work   ====");

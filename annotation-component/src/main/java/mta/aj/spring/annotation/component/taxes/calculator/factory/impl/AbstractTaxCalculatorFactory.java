@@ -1,6 +1,5 @@
 package mta.aj.spring.annotation.component.taxes.calculator.factory.impl;
 
-import jakarta.annotation.PostConstruct;
 import jakarta.annotation.Resource;
 import mta.aj.spring.annotation.component.taxes.calculator.TaxCalculator;
 import mta.aj.spring.annotation.component.taxes.calculator.factory.TaxCalculatorFactory;
@@ -11,23 +10,11 @@ import mta.aj.spring.annotation.component.taxes.calculator.impl.LightTaxCalculat
 
 public abstract class AbstractTaxCalculatorFactory implements TaxCalculatorFactory {
 
-    private int femaleBoost;
+    @Resource
+    protected LightTaxCalculator lightTaxCalculator;
 
     @Resource
-    private LightTaxCalculator lightTaxCalculator;
-    
-    @Resource
-    private ExpertTaxCalculator expertTaxCalculator;
-
-    protected AbstractTaxCalculatorFactory(int femaleBoost) {
-        this.femaleBoost = femaleBoost;
-    }
-
-    @PostConstruct
-    private void init() {
-        lightTaxCalculator.setBoost(femaleBoost);
-        expertTaxCalculator.setBoost(femaleBoost);
-    }
+    protected ExpertTaxCalculator expertTaxCalculator;
 
     @Override
     public TaxCalculator obtainCalculator(TaxCalculatorMode mode) {

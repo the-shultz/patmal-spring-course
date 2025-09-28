@@ -1,6 +1,5 @@
 package mta.aj.spring.annotation.component.taxes.model.person;
 
-import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -24,14 +23,12 @@ public class Person {
     @Autowired
     private Counter counter;
 
-    public Person(int id, String name, int income) {
+    public Person(int id, String name) {
         this.id = id;
         this.name = name;
-        this.income = income;
     }
 
-    @PostConstruct
-    public void initializationValidation() {
+    protected void init() {
         logger.info("Performing initialization validation on person {}", id);
 
         if (counter == null) {
@@ -67,6 +64,10 @@ public class Person {
 
     public void setStatus(Status status) {
         this.status = status;
+    }
+
+    public void setIncome(int income) {
+        this.income = income;
     }
 
     public int getId() {
